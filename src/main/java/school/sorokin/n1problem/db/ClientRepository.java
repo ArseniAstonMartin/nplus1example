@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 
-public interface ClientRepository extends JpaRepository<Client, Long> {
+public interface ClientRepository extends JpaRepository<Client, Long>, CustomClientRepository {
 
     @Query("select c from Client c join fetch c.payments")
     List<Client> findAllWithPayments();

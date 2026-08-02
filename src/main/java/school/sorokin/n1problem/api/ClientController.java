@@ -26,7 +26,7 @@ public class ClientController {
         log.info("Called method getAllClients()");
         // Получаем всех клиентов
 //        List<Client> clients = customClientRepository.findAllClientWithGraph();
-        List<Client> clients = clientRepository.findAll();
+        List<Client> clients = clientRepository.findAllClientWithPayments();
 
         var dtoList = clients.stream()
                 .map(this::mapClientToDto)
